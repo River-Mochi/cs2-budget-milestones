@@ -1,10 +1,10 @@
 <Publish>
 <!--Id must be set in order to update existing mod. Leave blank for first publish.-->
 <ModId Value="158395" />
-<DisplayName Value="Budget + Milestones + Money" />
+<DisplayName Value="Milestones + Money" />
 <ShortDescription Value="Customize City Start, milestones, budget tools, milestone rewards. Optional network demolition costs, Add or Subtract money." />
 <LongDescription>
-### Budget + Milestones
+### Budget + Milestones and Money
 
 Set up the city the way you want — normal start, harder start, or a quick head start.
 
