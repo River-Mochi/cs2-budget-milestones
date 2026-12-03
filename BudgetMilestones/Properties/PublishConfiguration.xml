@@ -53,14 +53,14 @@ English, Deutsch, Español, Français, Italiano, 日本語, 한국어, Polski, P
 <!--Link to the forum post where the mod can be discussed-->
 <ForumLink Value="https://forum.paradoxplaza.com/forum/threads/budget-milestones.1940854/" />
 <!--Version of the mod-->
-<ModVersion Value="0.5.2" />
+<ModVersion Value="0.5.3" />
 <!--Recommended version of the base game to use the mod-->
-<GameVersion Value="1.6.*" />
+<GameVersion Value="1.7.*" />
 <!--Dependency for the mod, can be set multiple times-->
 <Dependency Id="" DisplayName="" />
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
-- Updated for 1.6.2
+- Updated for game version 1.7.0
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
