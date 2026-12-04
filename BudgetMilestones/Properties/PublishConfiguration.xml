@@ -60,6 +60,8 @@ tags: add money instantly, more money, subtract money, starting money, unlock mi
 <Thumbnail Value="Properties/Thumbnail-arto-marttinen.jpg" />
 <!--Screenshot, can be set multiple times-->
 <Screenshot Value="Properties/image10-Options.jpg" />
+<Screenshot Value="Properties/image20-Milestones.jpg" />
+<Screenshot Value="Properties/image80-RainMoney.jpg" />
 <!--Tag, can be set multiple times-->
 <Tag Value="Code Mod" />
 <!--Link to the forum post where the mod can be discussed-->
