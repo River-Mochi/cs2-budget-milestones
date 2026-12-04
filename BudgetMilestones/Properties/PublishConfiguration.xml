@@ -61,6 +61,9 @@ English, Deutsch, Español, Français, Italiano, 日本語, 한국어, Polski, P
 <!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
 <ChangeLog>
 - Updated for game version 1.7.0
+- Development point bonuses added in 1.7.0 are granted correctly when starting at a higher milestone
+- milestones are now matched by their game milestone number instead of load order.
+- No changes to existing settings; saved options carry over.
 </ChangeLog>
 <!--External link. supported types are discord, github, youtube, twitch, x, paypal, patreon, buymeacoffee, kofi, crowdin, gitlab-->
 <ExternalLink Type="discord" Url="https://discord.gg/gwXgvtyhjc" />
