@@ -35,12 +35,12 @@ Instantly add or subtract money, customize your starting milestone, or make your
 - Lightweight design: safe to remove, no Harmony patches and minimal performance impact.
 - Starting Milestone is remembered between city loads. Select Game Default to return to normal milestone progression. Existing cities will never be downgraded.
 - Most budget tools were originally part of [City Watchdog (CWD)](https://mods.paradoxplaza.com/mods/144908/Windows), now spun off and expanded here. You can use both mods together.
-- **Open source — no mystery code.** The full source code is available through the GitHub icon on the right for anyone to inspect.
+- Open source MIT license, no mystery code. Source is available on [GitHub icon](https://github.com/River-Mochi/cs2-budget-milestones) on the right.
 
 #### Support and Feedback
 
 - Enjoy and support by clicking LIKE 👍 (top right); helps people know about the mod, no donations requested.
-- Feedback through the GitHub or Discord icon links on the right. PRs are welcome.
+- Feedback through the [GitHub](https://github.com/River-Mochi/cs2-budget-milestones) or [Discord](https://discord.gg/gwXgvtyhjc) icon links on the right. Code PRs are welcome.
 
 #### 16 Languages Supported
 
