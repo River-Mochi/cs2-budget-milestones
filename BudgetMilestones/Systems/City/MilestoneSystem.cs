@@ -286,15 +286,12 @@ namespace BudgetMilestones.Systems
                 // walk indices in ascending order instead.
                 if (!TryBuildMilestonePositions(
                         milestoneData,
-                        out Dictionary<int, int> positionByIndex,
-                        out int firstMilestoneIndex))
+                        out Dictionary<int, int> positionByIndex))
                 {
                     return;
                 }
 
                 if (!TryGetTargetMilestone(
-                        milestoneData.Length,
-                        firstMilestoneIndex,
                         requestedMilestone,
                         previousMilestone,
                         out int targetMilestone))
@@ -405,11 +402,9 @@ namespace BudgetMilestones.Systems
         /// </summary>
         private static bool TryBuildMilestonePositions(
             NativeArray<MilestoneData> milestoneData,
-            out Dictionary<int, int> positionByIndex,
-            out int firstMilestoneIndex)
+            out Dictionary<int, int> positionByIndex)
         {
             positionByIndex = new Dictionary<int, int>(milestoneData.Length);
-            firstMilestoneIndex = 0;
 
             if (milestoneData.Length == 0)
             {
@@ -419,8 +414,6 @@ namespace BudgetMilestones.Systems
 
                 return false;
             }
-
-            int minIndex = int.MaxValue;
 
             for (int i = 0; i < milestoneData.Length; i++)
             {
@@ -436,28 +429,23 @@ namespace BudgetMilestones.Systems
                 }
 
                 positionByIndex[index] = i;
-                minIndex = math.min(minIndex, index);
             }
 
-            firstMilestoneIndex = minIndex;
             return true;
         }
 
         /// <summary>
-        /// Converts the zero-based saved setting into the highest milestone index to
-        /// reach, keeping existing MilestoneLevel + 1 conversion for saved settings.
+        /// Converts the zero-based saved setting into the game milestone number to reach.
+        /// Vanilla milestones are one-based and MilestoneLevel is zero-based, so the
+        /// existing MilestoneLevel + 1 conversion is kept for saved settings.
+        /// Milestones that do not exist are rejected by HasMilestoneRange, not clamped.
         /// </summary>
         private static bool TryGetTargetMilestone(
-            int milestoneCount,
-            int firstMilestoneIndex,
             int requestedMilestone,
             int achievedMilestone,
             out int targetMilestone)
         {
-            targetMilestone =
-                firstMilestoneIndex +
-                math.min(requestedMilestone + 1, milestoneCount) -
-                1;
+            targetMilestone = requestedMilestone + 1;
 
             return achievedMilestone < targetMilestone;
         }
