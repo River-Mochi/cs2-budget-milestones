@@ -4,30 +4,38 @@
 <DisplayName Value="Milestones + Money" />
 <ShortDescription Value="Customize City Start, milestones, budget tools, milestone rewards. Optional network demolition costs, Add or Subtract money." />
 <LongDescription>
-### Budget + Milestones and Money
+### Budget + Milestones + Money
 
-Set up the city the way you want — normal start, harder start, or a quick head start.
+**Set up the city the way you want — normal start, harder start, or a quick head start.**
+
+Instantly add or subtract money, customize your starting milestone, or make your city's finances more challenging.
 
 #### City Start
+
 - Keep normal milestone progression or start at a milestone you choose.
+- Advance an existing city to a higher milestone on its next load.
 - Set starting money for the next limited-money city.
 - Disable milestone cash bonuses if you like a challenge.
-- Real challenges: add demolition cost based on the network's construction cost when removing roads, paths, rail, pipes, cables, and other networks.
-- Offset the refund by using the demolition cost in the mod Options menu.
+- **Harder gameplay:** Add demolition costs based on construction cost when removing roads, paths, rail, pipes, cables, and other networks.
+- The game normally gives a refund for recently constructed networks. Use the demolition cost setting to offset that refund or make demolition more expensive.
 
 #### Unlimited Money Converter
+
 - Convert an Unlimited Money save to a normal limited-money city.
-- Make a backup first; conversion cannot be undone.
+- **Make a backup first; conversion cannot be undone.**
 
 #### Budget Tools
-- Add or subtract a chosen amount of money with hotkeys.
+
+- Instantly add or subtract a chosen amount of money with hotkeys.
 - Optional Auto Add Money can keep your balance above a selected threshold.
 - Subtract Money can take the balance below zero, just like the game allows.
 
 #### Good to know
-- Lightweight design: safe to remove, no Harmony patch or performance impact on city.
-- Most budget tools were originally in [City Watchdog (CWD) mod](https://mods.paradoxplaza.com/mods/144908/Windows)
-- now spun-off and expanded here (and removed from CWD).
+
+- Lightweight design: safe to remove, no Harmony patches and minimal performance impact.
+- Starting Milestone is remembered between city loads. Select Game Default to return to normal milestone progression. Existing cities will never be downgraded.
+- Most budget tools were originally part of [City Watchdog (CWD)](https://mods.paradoxplaza.com/mods/144908/Windows), now spun off and expanded here. You can use both mods together.
+- **Open source — no mystery code.** The full source code is available through the GitHub icon on the right for anyone to inspect.
 
 #### Support and Feedback
 
@@ -35,12 +43,16 @@ Set up the city the way you want — normal start, harder start, or a quick head
 - Feedback through the GitHub or Discord icon links on the right. PRs are welcome.
 
 #### 16 Languages Supported
+
 English, Deutsch, Español, Français, Italiano, 日本語, 한국어, Polski, Português Brasileiro, Português Portugal, ไทย, Türkçe, Українська, Tiếng Việt, 简体中文, and 繁體中文.
 
 ### ❤️ Credits and Thanks
+
 - River-Mochi - mod author
 - Nukprach - tester
-- Thumbnail photo edited from: Arto Marttinen, Sunset over Tokyo, license: https://unsplash.com/photos/aerial-view-of-city-during-golden-hour-6xh7H5tWj9c
+- Thumbnail photo edited from: Sunset over Tokyo, [by Arto Marttinen, Unsplash license](https://unsplash.com/photos/aerial-view-of-city-during-golden-hour-6xh7H5tWj9c)
+
+tags: add money instantly, more money, subtract money, starting money, unlock milestones, hard mode
 
 </LongDescription>
 
