@@ -84,7 +84,7 @@ namespace BudgetMilestones.Systems
             base.OnGameLoaded(serializationContext);
 
             // If this world already had cached values, restore them before taking a fresh
-            // snapshot for the newly loaded city.
+            // snapshot for newly loaded city.
             RestoreMilestoneMoneyRewards();
             CacheMilestoneMoneyRewards();
             ApplyMilestoneMoneyRewardSetting(force: true);
@@ -149,6 +149,8 @@ namespace BudgetMilestones.Systems
                 m_MilestoneGroup.ToComponentDataArray<MilestoneData>(
                     Allocator.Temp);
 
+            int changedCount = 0;
+
             try
             {
                 for (int i = 0; i < milestoneData.Length; i++)
@@ -178,6 +180,8 @@ namespace BudgetMilestones.Systems
                         EntityManager.AddComponent<BatchesUpdated>(
                             milestoneEntities[i]);
                     }
+
+                    changedCount++;
                 }
             }
             finally
@@ -187,6 +191,14 @@ namespace BudgetMilestones.Systems
             }
 
             m_AppliedDisableMoneyRewards = disable;
+
+            // Report only when milestone rewards are actually rewritten. OnGameLoaded
+            // calls this on every load, main menu transitions included, so
+            // logging unconditionally claimed "restored" when nothing was suppressed.
+            if (changedCount == 0)
+            {
+                return;
+            }
 
             LogUtils.Info(() =>
                 disable
@@ -269,9 +281,9 @@ namespace BudgetMilestones.Systems
 
                 int previousMilestone = milestoneLevel.m_AchievedMilestone;
 
-                // Entity query order is not guaranteed, so an array position must never
-                // be treated as a milestone index. Map m_Index -> array position once and
-                // walk the indices in ascending order instead.
+                // Entity query order not guaranteed, so array position must never
+                // be treated as milestone index. Map m_Index -> array position once and
+                // walk indices in ascending order instead.
                 if (!TryBuildMilestonePositions(
                         milestoneData,
                         out Dictionary<int, int> positionByIndex,
@@ -433,7 +445,7 @@ namespace BudgetMilestones.Systems
 
         /// <summary>
         /// Converts the zero-based saved setting into the highest milestone index to
-        /// reach, keeping the existing MilestoneLevel + 1 conversion for saved settings.
+        /// reach, keeping existing MilestoneLevel + 1 conversion for saved settings.
         /// </summary>
         private static bool TryGetTargetMilestone(
             int milestoneCount,
