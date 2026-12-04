@@ -247,7 +247,8 @@ namespace BudgetMilestones.Systems
 
         private void ApplyConfiguredMilestone()
         {
-            if (BMSettings.Instance.MilestoneLevel < 0)
+            int requestedMilestone = BMSettings.Instance.MilestoneLevel;
+            if (requestedMilestone < 0)
             {
                 return;
             }
@@ -266,10 +267,35 @@ namespace BudgetMilestones.Systems
                     m_MilestoneLevelGroup
                         .GetSingleton<MilestoneLevel>();
 
+                int previousMilestone = milestoneLevel.m_AchievedMilestone;
+
+                // Entity query order is not guaranteed, so an array position must never
+                // be treated as a milestone index. Map m_Index -> array position once and
+                // walk the indices in ascending order instead.
+                if (!TryBuildMilestonePositions(
+                        milestoneData,
+                        out Dictionary<int, int> positionByIndex,
+                        out int firstMilestoneIndex))
+                {
+                    return;
+                }
+
                 if (!TryGetTargetMilestone(
-                        milestoneEntities,
-                        milestoneLevel,
+                        milestoneData.Length,
+                        firstMilestoneIndex,
+                        requestedMilestone,
+                        previousMilestone,
                         out int targetMilestone))
+                {
+                    return;
+                }
+
+                // Nothing is written to the city unless every milestone we are about to
+                // unlock is actually present.
+                if (!HasMilestoneRange(
+                        positionByIndex,
+                        previousMilestone + 1,
+                        targetMilestone))
                 {
                     return;
                 }
@@ -290,24 +316,30 @@ namespace BudgetMilestones.Systems
                     EntityManager.GetComponentData<XP>(
                         m_CitySystem.City);
 
-                for (int i = milestoneLevel.m_AchievedMilestone;
-                     i < targetMilestone;
-                     i++)
+                int unlockedCount = 0;
+
+                for (int index = previousMilestone + 1;
+                     index <= targetMilestone;
+                     index++)
                 {
+                    int position = positionByIndex[index];
+
                     QueueMilestoneUnlock(
-                        milestoneEntities[i]);
+                        milestoneEntities[position]);
 
                     milestoneLevel.m_AchievedMilestone =
                         math.max(
                             milestoneLevel.m_AchievedMilestone,
-                            milestoneData[i].m_Index);
+                            index);
 
                     ApplyMilestoneRewards(
-                        milestoneData[i],
+                        milestoneData[position],
                         ref playerMoney,
                         ref creditworthiness,
                         ref devTreePoints,
                         ref xp);
+
+                    unlockedCount++;
                 }
 
                 m_MilestoneLevelGroup.SetSingleton(
@@ -329,11 +361,16 @@ namespace BudgetMilestones.Systems
                     m_CitySystem.City,
                     xp);
 
+                int finalMilestone = milestoneLevel.m_AchievedMilestone;
+                int unlocked = unlockedCount;
+
                 LogUtils.Info(
                     () =>
-                        $"Unlock level " +
-                        $"{BMSettings.Instance.MilestoneLevel + 1} " +
-                        "Milestone");
+                        "Custom milestone applied. " +
+                        $"Previous: {previousMilestone}, " +
+                        $"requested: {requestedMilestone + 1}, " +
+                        $"final: {finalMilestone}, " +
+                        $"unlocked: {unlocked}.");
             }
             finally
             {
@@ -349,19 +386,90 @@ namespace BudgetMilestones.Systems
             }
         }
 
+        /// <summary>
+        /// Maps every milestone index to its position in the query arrays, so entity and
+        /// component data stay paired without depending on query order. Fails when the
+        /// milestone set is empty or contains a duplicate index.
+        /// </summary>
+        private static bool TryBuildMilestonePositions(
+            NativeArray<MilestoneData> milestoneData,
+            out Dictionary<int, int> positionByIndex,
+            out int firstMilestoneIndex)
+        {
+            positionByIndex = new Dictionary<int, int>(milestoneData.Length);
+            firstMilestoneIndex = 0;
+
+            if (milestoneData.Length == 0)
+            {
+                LogUtils.Warn(
+                    "Custom milestone skipped: no milestone prefabs were found; " +
+                    "city left unchanged.");
+
+                return false;
+            }
+
+            int minIndex = int.MaxValue;
+
+            for (int i = 0; i < milestoneData.Length; i++)
+            {
+                int index = milestoneData[i].m_Index;
+
+                if (positionByIndex.ContainsKey(index))
+                {
+                    LogUtils.Warn(
+                        $"Custom milestone skipped: duplicate milestone index {index}; " +
+                        "city left unchanged.");
+
+                    return false;
+                }
+
+                positionByIndex[index] = i;
+                minIndex = math.min(minIndex, index);
+            }
+
+            firstMilestoneIndex = minIndex;
+            return true;
+        }
+
+        /// <summary>
+        /// Converts the zero-based saved setting into the highest milestone index to
+        /// reach, keeping the existing MilestoneLevel + 1 conversion for saved settings.
+        /// </summary>
         private static bool TryGetTargetMilestone(
-            NativeArray<Entity> milestoneEntities,
-            MilestoneLevel currentMilestone,
+            int milestoneCount,
+            int firstMilestoneIndex,
+            int requestedMilestone,
+            int achievedMilestone,
             out int targetMilestone)
         {
             targetMilestone =
-                math.min(
-                    BMSettings.Instance.MilestoneLevel + 1,
-                    milestoneEntities.Length);
+                firstMilestoneIndex +
+                math.min(requestedMilestone + 1, milestoneCount) -
+                1;
 
-            return
-                currentMilestone.m_AchievedMilestone <
-                targetMilestone;
+            return achievedMilestone < targetMilestone;
+        }
+
+        private static bool HasMilestoneRange(
+            Dictionary<int, int> positionByIndex,
+            int firstIndex,
+            int lastIndex)
+        {
+            for (int index = firstIndex; index <= lastIndex; index++)
+            {
+                if (positionByIndex.ContainsKey(index))
+                {
+                    continue;
+                }
+
+                LogUtils.Warn(
+                    $"Custom milestone skipped: milestone index {index} is missing from " +
+                    $"the requested range {firstIndex}-{lastIndex}; city left unchanged.");
+
+                return false;
+            }
+
+            return true;
         }
 
         private void QueueMilestoneUnlock(
